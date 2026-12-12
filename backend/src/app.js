@@ -32,16 +32,31 @@ const app = express();
 
 app.use(helmet());
 
+const allowedOrigins = [
+    env.clientUrl,
+    "https://frontendtrafficai.vercel.app"
+].filter(Boolean);
+
 app.use(cors({
-   
-    origin: (origin, cb) => {
-        if (!origin || origin === env.clientUrl) return cb(null, true);
-        if (process.env.NODE_ENV !== "production" && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) {
-            return cb(null, true);
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
         }
-        return cb(null, false);
+
+        if (
+            env.nodeEnv !== "production" &&
+            /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)
+        ) {
+            return callback(null, true);
+        }
+
+        return callback(
+            new Error(`CORS blocked origin: ${origin}`)
+        );
     },
-    credentials: true
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 app.use(express.json());
