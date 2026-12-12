@@ -38,6 +38,9 @@ DEFAULT_SOURCES = {
 }
 
 FRAME_WIDTH = 640
+DETECT_INTERVAL = float(os.getenv("JUNCTION_DETECT_INTERVAL", "0.25"))
+cv2.setNumThreads(1)
+_CAP_PARAMS = [cv2.CAP_PROP_N_THREADS, 1] if hasattr(cv2, "CAP_PROP_N_THREADS") else []
 STREAM_FPS = 12
 SMOOTHING = 6  
 
@@ -83,7 +86,7 @@ class CameraFeed(threading.Thread):
     def run(self):
         is_file = os.path.isfile(self.source)
         while self.engine.running:
-            cap = cv2.VideoCapture(self.source, cv2.CAP_FFMPEG)
+            cap = cv2.VideoCapture(self.source, cv2.CAP_FFMPEG, _CAP_PARAMS)
             if not cap.isOpened():
                 self.online = False
                 self.error = f"Cannot open {self.source}"
@@ -297,10 +300,15 @@ class JunctionEngine:
             self.add_event("closure", approach, f"{approach.title()} reopened", "info")
             self.incidents.resolve_road(approach)
 
-   
+    def _detect_loop(self):
         try:
             from app.api.v1.detection import get_detector
 
+            try:
+                import torch
+                torch.set_num_threads(1)
+            except Exception:
+                pass
             self.status = "loading_model"
             detector = get_detector()
         except Exception as exc:  # ultralytics missing etc.
@@ -343,28 +351,13 @@ class JunctionEngine:
                 with self.controller.lock:
                     self.controller.update_counts(name, feed.smoothed_types())
                 done += 1
+                if DETECT_INTERVAL > 0:
+                    time.sleep(DETECT_INTERVAL)
             elapsed = time.time() - t_start
             if elapsed > 2:
                 self.detector_fps = round(done / elapsed, 1)
                 done, t_start = 0, time.time()
 
-    def block(self, approach: str, reason: str | None):
-        with self.controller.lock:
-            self.controller.set_blocked(approach, reason)
-        if reason:
-            self.add_event("closure", approach, f"{approach.title()} blocked: {reason}", "high")
-        else:
-            self.add_event("closure", approach, f"{approach.title()} reopened", "info")
-            self.incidents.resolve_road(approach)
-
-    def _detect_loop(self):                      # <-- ye line missing thi
-        try:
-            from app.api.v1.detection import get_detector
-
-            self.status = "loading_model"
-            detector = get_detector()
-        except Exception as exc:
-            ...
     def _record_violation(self, name: str, v: dict):
         vid = f"{int(time.time() * 1000)}_{name}_{v['track_id']}"
         if v.get("snapshot"):
