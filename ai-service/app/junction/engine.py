@@ -24,13 +24,12 @@ from app.junction.controller import APPROACHES, AdaptiveController
 VIDEO_DIR = Path(__file__).resolve().parents[2] / "data" / "videos"
 VIOLATION_DIR = Path(__file__).resolve().parents[2] / "data" / "violations"
 
-# Stop line per camera, as a fraction of frame height (after crop).
-# A tracked vehicle whose centre crosses it while the road is RED is a violation.
-STOP_LINE = {"north": 0.62, "east": 0.55, "south": 0.55, "west": 0.6}
-RED_GRACE = 2.0  # seconds after red starts before violations count
-VIOLATION_COOLDOWN = 15.0  # max one challan per road per 15s
 
-# name -> source file, fraction of frame bottom to crop (burnt-in captions), label
+STOP_LINE = {"north": 0.62, "east": 0.55, "south": 0.55, "west": 0.6}
+RED_GRACE = 2.0  
+VIOLATION_COOLDOWN = 15.0 
+
+
 DEFAULT_SOURCES = {
     "north": ("indian_traffic.mp4", 0.0, "Signal chowk, day"),
     "east": ("pune.mp4", 0.16, "Pune junction"),
@@ -40,7 +39,7 @@ DEFAULT_SOURCES = {
 
 FRAME_WIDTH = 640
 STREAM_FPS = 12
-SMOOTHING = 6  # detections averaged per road
+SMOOTHING = 6  
 
 SIGNAL_BGR = {
     "green": (60, 220, 90),
@@ -145,7 +144,7 @@ class CameraFeed(threading.Thread):
             with self.lock:
                 self.jpeg = buf.tobytes()
 
-    # called from detector thread
+
     def take_frame(self):
         with self.lock:
             return None if self.raw is None else self.raw.copy()
@@ -249,7 +248,7 @@ class JunctionEngine:
         self.events.appendleft(ev)
         return ev
 
-    # ------------------------------------------------------------------
+  
     def start(self):
         if self.running:
             return {"message": "Junction already running"}
@@ -298,8 +297,7 @@ class JunctionEngine:
             self.add_event("closure", approach, f"{approach.title()} reopened", "info")
             self.incidents.resolve_road(approach)
 
-    # ------------------------------------------------------------------
-    def _detect_loop(self):
+   
         try:
             from app.api.v1.detection import get_detector
 
@@ -397,7 +395,7 @@ class JunctionEngine:
                     )
             last = now
 
-    # ------------------------------------------------------------------
+  
     def snapshot(self) -> dict:
         with self.controller.lock:
             snap = self.controller.snapshot()
