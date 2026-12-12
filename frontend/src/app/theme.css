@@ -161,3 +161,5 @@ body::after {
 .main-content .btn-secondary:hover:not(:disabled){border-color:#38bdf8;background:#173450;color:#fff}
 .main-content button:not([class]):disabled{opacity:.5;cursor:not-allowed}
 .btn{cursor:pointer;transition:.15s}.btn:hover:not(:disabled){filter:brightness(1.12)}
+
+.sidebar { overflow-y: auto; }
