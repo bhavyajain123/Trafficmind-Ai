@@ -50,7 +50,7 @@ router.post(
     firebaseLogin
 );
 router.get("/me", protect, getMe);
-router.post("/logout", protect, logout);
+router.post("/logout", logout);
 
 router.post(
     "/create-officer",
