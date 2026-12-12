@@ -27,6 +27,7 @@ class Settings(BaseSettings):
         "http://localhost:3000",
         "http://localhost:5173",
         "http://localhost:8080",
+         "https://frontendtrafficai.vercel.app",
     ]
     LOG_LEVEL: str = "INFO"
     model_config = SettingsConfigDict(
