@@ -1,12 +1,16 @@
+
+import json
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+
     APP_NAME: str = "TrafficMind AI Engine"
     APP_VERSION: str = "1.0.0"
-    DEBUG: bool = True
+    DEBUG: bool = False
 
     API_V1_PREFIX: str = "/api/v1"
     HOST: str = "0.0.0.0"
@@ -33,7 +37,15 @@ class Settings(BaseSettings):
         "http://localhost:3000",
         "http://localhost:5173",
         "http://localhost:8080",
+        "https://frontendtrafficai.vercel.app",
     ]
+
+    @field_validator("ALLOWED_ORIGINS", mode="before")
+    @classmethod
+    def parse_allowed_origins(cls, value):
+        if isinstance(value, str):
+            return json.loads(value)
+        return value
 
     LOG_LEVEL: str = "INFO"
 
@@ -43,8 +55,10 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    @lru_cache
-    def get_settings() -> Settings:
-        return Settings()
 
-    settings = get_settings()
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+settings = get_settings()

@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import protect from "../middleware/authMiddleware.js";
@@ -10,134 +9,30 @@ import {
     getAdaptiveSignalHistory
 } from "../controllers/adaptiveSignalHistoryController.js";
 import {
-    getAIHealth,
-    detectVehicles,
-    detectPedestrians,
-    analyzeDensity,
-    trackVehicles,
-    processVideo,
-    forecastTraffic,
-    optimizeSignalTiming,
-    startLiveTraffic,
-    stopLiveTraffic,
-    getLiveTrafficStatus,
-    proxyLiveTrafficStream,
-    analyzeAccident,
-    analyzeEmergency
+    getAIHealth, detectVehicles, detectPedestrians, analyzeDensity,
+    trackVehicles, processVideo, forecastTraffic, optimizeSignalTiming,
+    startLiveTraffic, stopLiveTraffic, getLiveTrafficStatus,
+    proxyLiveTrafficStream, analyzeAccident, analyzeEmergency
 } from "../controllers/aiController.js";
 
 const router = express.Router();
 
 
-router.get(
-    "/health",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    getAIHealth
-);
-
-
-router.post(
-    "/detect",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    aiUpload.single("file"),
-    detectVehicles
-);
-
-router.post(
-    "/density",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    analyzeDensity
-);
-router.post(
-    "/tracking/update",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    trackVehicles
-);
-router.post(
-    "/video/process",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    videoUpload.single("file"),
-    processVideo
-);
-router.post(
-    "/forecast",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    forecastTraffic
-);
-router.post(
-    "/signal/optimize",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    optimizeSignalTiming
-);
-
-
-router.post(
-    "/signal/history",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    saveAdaptiveSignalHistory
-);
-
-
-router.get(
-    "/signal/history",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    getAdaptiveSignalHistory
-);
-router.post(
-    "/video/live/start",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    startLiveTraffic
-);
-
-router.post(
-    "/video/live/stop",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    stopLiveTraffic
-);
-
-router.get(
-    "/video/live/status",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    getLiveTrafficStatus
-);
-
-router.get(
-    "/video/live/stream",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    proxyLiveTrafficStream
-);
-
-router.post(
-    "/accident-intelligence/analyze",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    analyzeAccident
-);
-router.post(
-    "/emergency-intelligence/analyze",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    analyzeEmergency
-);
-router.post(
-    "/detect/pedestrians",
-    protect,
-    authorizeRoles("admin", "trafficOfficer"),
-    aiUpload.single("file"),
-    detectPedestrians
-);
+router.get("/health", protect, getAIHealth);
+router.post("/detect", protect, aiUpload.single("file"), detectVehicles);
+router.post("/detect/pedestrians", protect, aiUpload.single("file"), detectPedestrians);
+router.post("/density", protect, analyzeDensity);
+router.post("/tracking/update", protect, trackVehicles);
+router.post("/video/process", protect, videoUpload.single("file"), processVideo);
+router.post("/forecast", protect, forecastTraffic);
+router.post("/signal/optimize", protect, optimizeSignalTiming);
+router.post("/signal/history", protect, saveAdaptiveSignalHistory);
+router.get("/signal/history", protect, getAdaptiveSignalHistory);
+router.post("/video/live/start", protect, startLiveTraffic);
+router.post("/video/live/stop", protect, stopLiveTraffic);
+router.get("/video/live/status", protect, getLiveTrafficStatus);
+router.get("/video/live/stream", protect, proxyLiveTrafficStream);
+router.post("/accident-intelligence/analyze", protect, analyzeAccident);
+router.post("/emergency-intelligence/analyze", protect, analyzeEmergency);
 
 export default router;

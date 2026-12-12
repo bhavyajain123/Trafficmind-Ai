@@ -21,7 +21,7 @@ class EmergencyBody(BaseModel):
 
 class IncidentBody(BaseModel):
     approach: str
-    type: str = "accident"          # accident | breakdown | closure
+    type: str = "accident"        
     note: str = ""
     block_road: bool = True
 

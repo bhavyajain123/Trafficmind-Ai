@@ -1,0 +1,46 @@
+diff --git a/ai-service/.gitignore b/ai-service/.gitignore
+index b69f42a..d93b724 100644
+--- a/ai-service/.gitignore
++++ b/ai-service/.gitignore
+@@ -61,8 +61,9 @@ data/external/*
+ .DS_Store
+ Thumbs.db
+ 
+-# Junction demo videos (large)
+-data/videos/
++# Junction violation snapshots (generated at runtime)
++# Demo videos in data/videos/ ARE committed (compressed to 640px / 12fps)
++# because the deployed server needs them.
+ data/violations/
+ 
+ # Required production models
+diff --git a/frontend/src/pages/signals/SmartJunction.tsx b/frontend/src/pages/signals/SmartJunction.tsx
+index 6217aa5..cd9dfbb 100644
+--- a/frontend/src/pages/signals/SmartJunction.tsx
++++ b/frontend/src/pages/signals/SmartJunction.tsx
+@@ -209,6 +209,9 @@ function CameraTile({
+     const loop = async () => {
+       while (alive) {
+         const t0 = performance.now();
++        // 100ms between frames when the feed is up; back off to 2s when the
++        // camera has no frame yet (503) or the server is unreachable.
++        let wait = 100;
+         try {
+           const res = await fetch(junctionApi.frameUrl(dir), { cache: 'no-store' });
+           if (res.ok) {
+@@ -220,11 +223,13 @@ function CameraTile({
+             setSrc(next);
+             if (url) URL.revokeObjectURL(url);
+             url = next;
++          } else {
++            wait = 2000;
+           }
+         } catch {
+-          /* retry */
++          wait = 2000;
+         }
+-        await new Promise((r) => setTimeout(r, Math.max(0, 100 - (performance.now() - t0))));
++        await new Promise((r) => setTimeout(r, Math.max(0, wait - (performance.now() - t0))));
+       }
+     };
+     loop();
