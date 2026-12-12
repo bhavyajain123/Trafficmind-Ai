@@ -1,0 +1,337 @@
+
+.stat-card, .panel {
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before, .panel::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(84, 207, 247, .28), transparent);
+  pointer-events: none;
+}
+.stat-card:hover, .panel:hover {
+  border-color: rgba(77, 183, 225, .24);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .24), 0 0 28px rgba(24, 150, 204, .055);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+
+
+.emergency-management-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.emergency-management-list > h4 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.emergency-management-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 14px;
+  background: rgba(15, 27, 43, 0.55);
+}
+
+.emergency-management-item .panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.emergency-management-item .panel-heading h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+
+.emergency-management-item .panel-heading p {
+  margin: 0;
+  color: var(--muted, #94a3b8);
+  font-size: 12px;
+}
+
+.emergency-management-item > p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--text-secondary, #b8c5d5);
+}
+
+.emergency-management-item label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.emergency-management-item select,
+.emergency-management-item textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.emergency-management-item textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.emergency-management-item .form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.emergency-management-item .form-row .btn {
+  white-space: nowrap;
+  min-height: 42px;
+}
+
+.emergency-management-item > .btn {
+  align-self: flex-start;
+  min-height: 40px;
+}
+
+.emergency-management-item select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.emergency-management-item .badge {
+  flex-shrink: 0;
+}
+
+.success-message,
+.error-message {
+  padding: 12px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.success-message {
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.09);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.error-message {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.09);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+
+
+.emergency-management-item .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+
+
+@media (max-width: 768px) {
+  .emergency-management-item {
+    padding: 16px;
+  }
+
+  .emergency-management-item .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-management-item .form-row .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .emergency-management-item .panel-heading {
+    flex-direction: column;
+  }
+
+  .emergency-management-item .badge {
+    align-self: flex-start;
+  }
+}
+
+
+.emergency-management-item textarea {
+  background: #0a1a2b !important;
+  color: #e2edf7 !important;
+  border: 1px solid #294157 !important;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  color-scheme: dark;
+}
+
+.emergency-management-item textarea::placeholder {
+  color: #71869c;
+}
+
+.emergency-management-item textarea:focus {
+  outline: 2px solid rgba(56, 189, 248, 0.35);
+  border-color: #38bdf8 !important;
+}
+
+.form-grid textarea {
+  background: #0a1a2b !important;
+  color: #e2edf7 !important;
+  border: 1px solid #294157 !important;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  color-scheme: dark;
+}
+
+.form-grid textarea::placeholder {
+  color: #71869c;
+}
+
+.form-grid textarea:focus {
+  outline: 2px solid rgba(56, 189, 248, 0.35);
+  border-color: #38bdf8 !important;
+}
+
+
+
+
+
+.report-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: capitalize;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.report-badge--success {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.13);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.report-badge--warning {
+  color: #facc15;
+  background: rgba(234, 179, 8, 0.13);
+  border-color: rgba(234, 179, 8, 0.3);
+}
+
+.report-badge--info {
+  color: #38bdf8;
+  background: rgba(14, 165, 233, 0.13);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.report-badge--orange {
+  color: #fb923c;
+  background: rgba(249, 115, 22, 0.13);
+  border-color: rgba(249, 115, 22, 0.3);
+}
+
+.report-badge--danger {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.13);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+ 
+
+
+/* Adaptive Signal Control */
+
+.signal-generate-btn {
+  min-height: 42px;
+  min-width: 230px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.signal-generate-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 24px rgba(14, 131, 180, 0.3);
+}
+
+.signal-generate-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.phase-card {
+  min-height: 72px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.phase-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  transform: translateY(-2px);
+}
+
+.phase-card-info {
+  min-width: 0;
+}
+
+.phase-card small {
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+}
+
+.signal-analysis {
+  margin-top: 20px;
+}
+
+.signal-demand-card {
+  padding: 16px;
+  background: rgba(10, 26, 43, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.signal-demand-card strong {
+  font-size: 12px;
+}
+
+.signal-demand-card p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 10px 0 0;
+}
+
+.signal-demand-card p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .signal-generate-btn {
+    width: 100%;
+  }
+
+  .phase-grid {
+    grid-template-columns: 1fr;
+  }
+}

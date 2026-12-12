@@ -1,0 +1,38 @@
+simulation:
+  engine: sumo
+  config_file: data/simulation/traffic.sumocfg
+  use_gui: false
+  seed: 42
+
+time:
+  begin: 0
+  end: 3600
+  step_length: 1.0
+
+traffic:
+  vehicle_types:
+    - passenger
+    - bus
+    - truck
+    - emergency
+
+  demand:
+    flow_rate: 600
+    period: 3600
+
+signals:
+  control_mode: adaptive
+  minimum_green_time: 10
+  maximum_green_time: 60
+  yellow_time: 3
+
+metrics:
+  collect_vehicle_count: true
+  collect_waiting_time: true
+  collect_queue_length: true
+  collect_average_speed: true
+
+output:
+  directory: ml/artifacts/simulation
+  save_trip_info: true
+  save_statistics: true

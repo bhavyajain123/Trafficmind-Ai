@@ -1,0 +1,30 @@
+algorithm:
+ name: PPO
+ policy: MlpPolicy
+
+environment:
+ name: TrafficSignalEnvironment
+ observation_size: 16
+ action_space: discrete
+ number_of_actions: 4
+
+hyperparameters:
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+
+training: 
+ total_timesteps: 1000000
+ random_seed: 42
+ evaluation_frequency: 5000
+
+output:
+  checkpoint_path: ml/artifacts/ppo/traffic_agent.zip

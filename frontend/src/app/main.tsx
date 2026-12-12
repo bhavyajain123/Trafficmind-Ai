@@ -1,0 +1,12 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import Providers from './providers';
+import '../assets/styles/globals.css';
+import '../assets/styles/animations.css';
+import '../../src/styles/dashboard.css';
+import '../../src/styles/components.css';
+import '../../src/styles/responsive.css';
+import './theme.css';
+import './theme-responsive.css';
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><Providers><App/></Providers></React.StrictMode>);

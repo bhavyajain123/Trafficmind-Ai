@@ -1,0 +1,17 @@
+
+-r requirements.txt
+
+pytest
+pytest-cov
+pytest-asyncio
+httpx
+
+black
+ruff
+mypy
+
+pre-commit
+ipykernel
+jupyter
+matplotlib
+seaborn

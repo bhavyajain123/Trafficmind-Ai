@@ -1,0 +1,2 @@
+import { useSignalStore } from '../../store/signalStore';
+export default function SignalController(){const {mode,setMode}=useSignalStore();return <div className="control-card"><div><strong>Signal control mode</strong><p>Demo controls only · no physical signal is connected.</p></div><select value={mode} onChange={e=>setMode(e.target.value as typeof mode)}><option value="adaptive">AI Adaptive</option><option value="fixed">Fixed time</option><option value="manual">Manual review</option></select></div>}

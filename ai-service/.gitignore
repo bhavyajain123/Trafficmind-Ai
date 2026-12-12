@@ -1,0 +1,76 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+logs/
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.onnx
+*.torchscript
+*.pkl
+*.joblib
+
+# Generated artifacts
+ml/artifacts/*
+!ml/artifacts/model_cards/
+!ml/artifacts/metrics/
+!ml/artifacts/plots/
+!ml/artifacts/reports/
+
+# Generated data
+data/interim/*
+data/processed/*
+data/splits/*
+data/external/*
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Junction demo videos (large)
+data/videos/
+data/violations/
+
+# Required production models
+!models/
+!models/*.pt
+!models/*.joblib
+
+# Training datasets - not required for production deployment
+datasets/
+notebooks/
+.qodo/

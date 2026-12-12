@@ -1,0 +1,2 @@
+import { ResponsiveContainer, PieChart as RePieChart, Pie, Cell, Tooltip } from 'recharts';
+export default function PieChart({data}:{data:any[]}){const colors=['#38bdf8','#34d399','#fbbf24','#fb7185'];return <ResponsiveContainer width="100%" height={220}><RePieChart><Pie data={data} dataKey="value" nameKey="name" outerRadius={78}>{data.map((_:any,i:number)=><Cell key={i} fill={colors[i%colors.length]}/>)}</Pie><Tooltip/></RePieChart></ResponsiveContainer>}

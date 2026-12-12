@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+@import './variables.css';
+body { min-height: 100vh; }
+::selection { background: rgba(56,189,248,.3); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #263c54; border-radius: 8px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+/* Accident Investigation Editor */
+
+.investigation-editor {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(260px, 1.5fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.investigation-editor label {
+  display: block;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.investigation-notes-input {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px 14px;
+  resize: vertical;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  background: rgba(8, 22, 38, 0.75);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.investigation-notes-input::placeholder {
+  color: #718096;
+}
+
+.investigation-notes-input:focus {
+  border-color: #22a6d5;
+  box-shadow: 0 0 0 3px rgba(34, 166, 213, 0.12);
+}
+
+.investigation-editor select {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 9px;
+  background: #142b40;
+  color: #e2e8f0;
+  font-size: 13px;
+  outline: none;
+}
+
+.investigation-editor select:focus {
+  border-color: #22a6d5;
+}
+
+@media (max-width: 700px) {
+  .investigation-editor {
+    grid-template-columns: 1fr;
+  }
+}

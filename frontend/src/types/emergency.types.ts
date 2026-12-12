@@ -1,0 +1,1 @@
+export interface EmergencyEvent { id: string; vehicle: 'Ambulance'|'Fire brigade'|'Police'; location: string; destination: string; priority: 'high'|'critical'; status: 'detected'|'corridor_active'|'cleared'; etaMinutes: number; createdAt: string; }

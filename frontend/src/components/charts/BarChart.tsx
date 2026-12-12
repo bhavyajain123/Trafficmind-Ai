@@ -1,0 +1,2 @@
+import { ResponsiveContainer, BarChart as ReBarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
+export default function BarChart({data}:{data:any[]}){return <ResponsiveContainer width="100%" height={220}><ReBarChart data={data}><XAxis dataKey="name"/><YAxis/><Tooltip/><Bar dataKey="value" fill="#38bdf8"/></ReBarChart></ResponsiveContainer>}

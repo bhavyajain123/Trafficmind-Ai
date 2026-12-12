@@ -1,0 +1,28 @@
+model:
+  name: lstm
+  input_size: 6
+  hidden_size: 128
+  num_layers: 2
+  output_size: 1
+  dropout: 0.2
+
+sequence:
+ input_length: 24
+ forecast_horizon: 12
+
+training:
+ epochs: 100
+ batch_size: 64
+ learning_rate: 0.001
+ weight_decay: 0.0001
+ patience: 15
+ random_seed: 42
+
+optimizer:
+ name:admin
+
+loss:
+ name : mse
+
+ output:
+  checkpoint_path: ml/artifacts/lstm/best_model.pth

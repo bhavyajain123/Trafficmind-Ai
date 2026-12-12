@@ -1,0 +1,33 @@
+forecasting:
+ target_cloumn: traffic_volume
+ timestamp_column: timestamp
+ frequency: 5min
+ forecast_horizon: 12
+ sequence_length: 24
+
+features:
+ -hour
+ -day_of_week
+ -vehicle_density
+ -temperature
+ -rainfall
+
+preprocessing:
+ handle_missing_values: true
+ scaling: standard
+ remove_duplicates: true
+
+training:
+ test_size: 0.20
+ validation_size: 0.10
+ shuffle: false
+ random_seed: 42
+ 
+ evaluation:
+  metrics:
+    - mae
+    - rmse
+    - mape
+
+output:
+  directory: ml/artifacts/forecasting

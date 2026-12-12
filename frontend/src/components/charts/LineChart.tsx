@@ -1,0 +1,2 @@
+import { ResponsiveContainer, LineChart as ReLineChart, Line, XAxis, YAxis, Tooltip } from 'recharts';
+export default function LineChart({data}:{data:any[]}){return <ResponsiveContainer width="100%" height={220}><ReLineChart data={data}><XAxis dataKey="time"/><YAxis/><Tooltip/><Line dataKey="value" stroke="#38bdf8"/></ReLineChart></ResponsiveContainer>}

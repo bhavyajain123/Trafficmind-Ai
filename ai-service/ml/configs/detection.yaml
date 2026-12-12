@@ -1,0 +1,29 @@
+model:
+  name: yolov8
+  weights: models/vehicle_detector.pt
+  device: auto
+
+detection:
+  confidence_threshold: 0.40
+  iou_threshold : 0.45
+  image_size: 640
+  max_detections: 100
+
+classes:
+ -car
+ -bus
+ -truck
+ -motorcycle
+ -bicycle
+ -pedestrian
+
+training:
+  epochs: 100
+  batch_size: 16
+  learning_rate: 0.001
+  patience: 15
+
+output:
+  save_predictions: true
+  save_visualizations: true
+  directory: ml/artifacts/detection

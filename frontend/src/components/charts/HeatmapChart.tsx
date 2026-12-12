@@ -1,0 +1,1 @@
+export default function HeatmapChart(){return <div className="heat-grid">{Array.from({length:36},(_,i)=><span key={i} style={{background:['#123a4c','#145c62','#b7791f','#8d3347','#1d5262'][i%5],opacity:.45+(i%4)*.13}} title={`Traffic cell ${i+1}`}/>)}</div>}
