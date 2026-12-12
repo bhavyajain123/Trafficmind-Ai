@@ -1,6 +1,3 @@
-
-from ultralytics import YOLO
-
 from app.config import settings
 
 
@@ -10,6 +7,8 @@ class PedestrianDetector:
     def __init__(self, model_path=None, confidence=0.40):
         self.model_path = model_path or settings.YOLO_MODEL
         self.confidence = confidence
+        from ultralytics import YOLO  # lazy: torch is heavy, load only when used
+
         self.model = YOLO(self.model_path)
 
     def detect_pedestrians(self, image):

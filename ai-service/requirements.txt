@@ -26,3 +26,4 @@ PyYAML
 httpx
 requests
 Pillow
+onnxruntime
